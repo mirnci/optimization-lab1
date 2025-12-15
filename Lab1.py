@@ -3,13 +3,13 @@ import matplotlib.pyplot as plt
 
 # ------------------------- ФУНКЦИЯ И ПРОИЗВОДНЫЕ -------------------------
 def f(x):
-    return x**4 + 2*x**2 + 4*x + 1
+    return x**4 + np.exp(-x)
 
 def df(x):
-    return 4*x**3 + 4*x + 4
+    return 4*x**3 - np.exp(-x)
 
 def d2f(x):
-    return 12*x**2 + 4
+    return 12*x**2 + np.exp(-x)
 
 
 # ------------------------- МЕТОД 0-ГО ПОРЯДКА — ДИХОТОМИЯ -------------------------
@@ -57,7 +57,7 @@ def newton_method(x0, eps=1e-6):
 
 
 # ------------------------- ГРАФИКИ -------------------------
-x = np.linspace(-1, 0, 400)
+x = np.linspace(0, 1, 400)
 y = f(x)
 dy = df(x)
 
@@ -72,8 +72,8 @@ plt.title("Графики функции и производной")
 plt.show()
 
 # ------------------------- ЗАПУСК МЕТОДОВ -------------------------
-xmin_d, fmin_d, it_d = dichotomy(-1, 0)
-xmin_s, fmin_s, it_s = secant_method(-1, 0)
+xmin_d, fmin_d, it_d = dichotomy(0, 1)
+xmin_s, fmin_s, it_s = secant_method(0, 1)
 xmin_n, fmin_n, it_n = newton_method(0)
 
 print("Метод дихотомии:", xmin_d, fmin_d, it_d)
